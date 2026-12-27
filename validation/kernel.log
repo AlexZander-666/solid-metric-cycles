@@ -1,0 +1,322 @@
+@P48.arc_left : ∀ {V : Type} (E : V → V → Prop) (x : ℕ → V) (t : ℕ),
+  (∀ i < t, E (x (i + 1)) (x i)) → P48.Walk E (x t) (x 0) t
+'P48.arc_left' depends on axioms: [propext, Quot.sound]
+@P48.arc_right : ∀ {V : Type} (E : V → V → Prop) (x : ℕ → V) (L t : ℕ),
+  t ≤ L → (∀ (i : ℕ), t ≤ i → i < L → E (x i) (x (i + 1))) → P48.Walk E (x t) (x L) (L - t)
+'P48.arc_right' depends on axioms: [propext, Quot.sound]
+@P48.arc_bound : ∀ {V : Type} (E : V → V → Prop) (x : ℕ → V) (L : ℕ),
+  (∀ (i j : ℕ), i ≤ L → j ≤ L → x i = x j → i = j) →
+    (∀ (i : ℕ) (y : V), 0 < i → i < L → E (x i) y → y = x (i - 1) ∨ y = x (i + 1)) →
+      ∀ (b : ℕ),
+        b = 0 ∨ b = L →
+          ∀ (t k : ℕ),
+            t ≤ L →
+              P48.Walk E (x t) (x b) k →
+                (∀ i < t, E (x (i + 1)) (x i)) ∧ t ≤ k ∧ (t = k → b = 0) ∨
+                  (∀ (i : ℕ), t ≤ i → i < L → E (x i) (x (i + 1))) ∧ L - t ≤ k ∧ (L - t = k → b = L)
+'P48.arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.arc_win : ∀ {V : Type} (E : V → V → Prop) (x : ℕ → V) (L : ℕ),
+  0 < L →
+    (∀ (i j : ℕ), i ≤ L → j ≤ L → x i = x j → i = j) →
+      (∀ (i : ℕ) (y : V), 0 < i → i < L → E (x i) y → y = x (i - 1) ∨ y = x (i + 1)) →
+        ∀ t ≤ L,
+          P48.Wins E (x t) (x 0) (x L) ↔
+            (∀ i < t, E (x (i + 1)) (x i)) ∧ ((¬∀ (i : ℕ), t ≤ i → i < L → E (x i) (x (i + 1))) ∨ 2 * t < L)
+'P48.arc_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.family : {n : ℕ} → (Fin n → Fin n → Prop) → Fin n → ℕ → ℕ → Prop
+'P48.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.solution : {n : ℕ} → (Fin n → Fin n → Prop) → Fin n → Finset (Fin n)
+'P48.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.formula : {n : ℕ} → (Fin n → Fin n → Prop) → Fin n → ℕ
+'P48.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.family_valid : ∀ {n : ℕ} (E : Fin n → Fin n → Prop) (p : Fin n) (l r : ℕ),
+  P48.family E p l r → 0 < l ∧ l ≤ r ∧ r < n
+'P48.family_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.size_eq : ∀ {n : ℕ} (E : Fin n → Fin n → Prop) (p : Fin n), (P48.solution E p).card = P48.formula E p
+'P48.size_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.contains_cut : ∀ {n : ℕ} (E : Fin n → Fin n → Prop) (p : Fin n), p ∈ P48.solution E p
+'P48.contains_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.solution_hits : ∀ {n : ℕ} {E : Fin n → Fin n → Prop}, P48.Cycle E → ∀ (p : Fin n), P48.Hits E (P48.solution E p)
+'P48.solution_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.fixed_min : ∀ {n : ℕ} {E : Fin n → Fin n → Prop} {p : Fin n},
+  P48.Cycle E → ∀ (T : Finset (Fin n)), p ∈ T → P48.Hits E T → (P48.solution E p).card ≤ T.card
+'P48.fixed_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+P48.Claim : Prop
+'P48.Claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.solution_correct : P48.Claim
+'P48.solution_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.off : {n : ℕ} → Fin n → Fin n → ℕ
+'P48.off' does not depend on any axioms
+@P48.pos : {n : ℕ} → Fin n → ℕ → Fin n
+'P48.pos' does not depend on any axioms
+@P48.Adj : {n : ℕ} → Fin n → Fin n → Prop
+'P48.Adj' does not depend on any axioms
+@P48.Cycle : {n : ℕ} → (Fin n → Fin n → Prop) → Prop
+'P48.Cycle' does not depend on any axioms
+@P48.off_lt : ∀ {n : ℕ} (a b : Fin n), P48.off a b < n
+'P48.off_lt' depends on axioms: [propext, Quot.sound]
+@P48.off_self : ∀ {n : ℕ} (a : Fin n), P48.off a a = 0
+'P48.off_self' depends on axioms: [propext]
+@P48.off_zero : ∀ {n : ℕ} (a b : Fin n), P48.off a b = 0 ↔ a = b
+'P48.off_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.off_sum : ∀ {n : ℕ} {a b : Fin n}, a ≠ b → P48.off a b + P48.off b a = n
+'P48.off_sum' depends on axioms: [propext, Quot.sound]
+@P48.off_add : ∀ {n : ℕ} (a b c : Fin n),
+  P48.off a b + P48.off b c = P48.off a c ∨ P48.off a b + P48.off b c = P48.off a c + n
+'P48.off_add' depends on axioms: [propext, Quot.sound]
+@P48.off_pos : ∀ {n : ℕ} (a : Fin n) {i : ℕ}, i < n → P48.off a (P48.pos a i) = i
+'P48.off_pos' depends on axioms: [propext, Quot.sound]
+@P48.off_inj : ∀ {n : ℕ} (a : Fin n) {b c : Fin n}, P48.off a b = P48.off a c → b = c
+'P48.off_inj' depends on axioms: [propext, Quot.sound]
+@P48.pos_off : ∀ {n : ℕ} (a b : Fin n), P48.pos a (P48.off a b) = b
+'P48.pos_off' depends on axioms: [propext, Quot.sound]
+@P48.dir : {n : ℕ} → Bool → Fin n → Fin n → ℕ
+'P48.dir' does not depend on any axioms
+@P48.ray : {n : ℕ} → Bool → Fin n → ℕ → Fin n
+'P48.ray' does not depend on any axioms
+@P48.dir_lt : ∀ {n : ℕ} (d : Bool) (a b : Fin n), P48.dir d a b < n
+'P48.dir_lt' depends on axioms: [propext, Quot.sound]
+@P48.dir_sum : ∀ {n : ℕ} (d : Bool) {a b : Fin n}, a ≠ b → P48.dir d a b + P48.dir (!d) a b = n
+'P48.dir_sum' depends on axioms: [propext, Quot.sound]
+@P48.dir_rev : ∀ {n : ℕ} (d : Bool) (a b : Fin n), P48.dir (!d) b a = P48.dir d a b
+'P48.dir_rev' does not depend on any axioms
+@P48.dir_add : ∀ {n : ℕ} (d : Bool) (a b c : Fin n),
+  P48.dir d a b + P48.dir d b c = P48.dir d a c ∨ P48.dir d a b + P48.dir d b c = P48.dir d a c + n
+'P48.dir_add' depends on axioms: [propext, Quot.sound]
+@P48.dir_inj : ∀ {n : ℕ} (d : Bool) (a : Fin n) {b c : Fin n}, P48.dir d a b = P48.dir d a c → b = c
+'P48.dir_inj' depends on axioms: [propext, Quot.sound]
+@P48.dir_ray : ∀ {n : ℕ} (d : Bool) (a : Fin n) {t : ℕ}, t < n → P48.dir d a (P48.ray d a t) = t
+'P48.dir_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.ray_dir : ∀ {n : ℕ} (d : Bool) (a b : Fin n), P48.ray d a (P48.dir d a b) = b
+'P48.ray_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.ray_zero : ∀ {n : ℕ} (d : Bool) (a : Fin n), P48.ray d a 0 = a
+'P48.ray_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.Walk : {V : Type} → (V → V → Prop) → V → V → ℕ → Prop
+'P48.Walk' does not depend on any axioms
+@P48.Wins : {V : Type} → (V → V → Prop) → V → V → V → Prop
+'P48.Wins' does not depend on any axioms
+@P48.Hits : {V : Type} → (V → V → Prop) → Finset V → Prop
+'P48.Hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.cycle_formula : ∀ {n : ℕ} {E : Fin n → Fin n → Prop},
+  3 ≤ n →
+    P48.Cycle E →
+      (∃ p, P48.GoodCut E p) ∧
+        ∀ (p : Fin n),
+          P48.GoodCut E p →
+            P48.Solid E (P48.solution E p) ∧
+              (P48.solution E p).card = P48.formula E p ∧
+                ∀ (S : Finset (Fin n)), P48.Solid E S → P48.formula E p ≤ S.card
+'P48.cycle_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.map_walk : ∀ {A B : Type} {F : A → A → Prop} {G : B → B → Prop} (f : A → B),
+  (∀ (a b : A), F a b → G (f a) (f b)) → ∀ {x y : A} {k : ℕ}, P48.Walk F x y k → P48.Walk G (f x) (f y) k
+'P48.map_walk' does not depend on any axioms
+@P48.map_solid : ∀ {A B : Type} {F : A → A → Prop} {G : B → B → Prop} [inst : DecidableEq B] (e : A ≃ B),
+  (∀ (a b : A), F a b ↔ G (e a) (e b)) → ∀ {S : Finset A}, P48.Solid F S → P48.Solid G (Finset.image (⇑e) S)
+'P48.map_solid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.labeled : {n : ℕ} → {V : Type} → (V → V → Prop) → Fin n ≃ V → Fin n → Fin n → Prop
+'P48.labeled' depends on axioms: [Quot.sound]
+@P48.original_problem : ∀ {n : ℕ} {V : Type},
+  3 ≤ n →
+    ∀ (D : V → V → Prop) (e : Fin n ≃ V),
+      (∀ (i j : Fin n), D (e i) (e j) ∨ D (e j) (e i) ↔ P48.Adj i j) →
+        (∃ p, P48.GoodCut (P48.labeled D e) p) ∧
+          ∀ (p : Fin n),
+            P48.GoodCut (P48.labeled D e) p →
+              P48.Solid D (Finset.image (⇑e) (P48.solution (P48.labeled D e) p)) ∧
+                (Finset.image (⇑e) (P48.solution (P48.labeled D e) p)).card = P48.formula (P48.labeled D e) p ∧
+                  ∀ (T : Finset V), P48.Solid D T → P48.formula (P48.labeled D e) p ≤ T.card
+'P48.original_problem' depends on axioms: [propext, Classical.choice, Quot.sound]
+P48.stepRight : ℕ → (ℕ → ℕ → Prop) → ℕ → ℕ
+'P48.stepRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+P48.z : ℕ → (ℕ → ℕ → Prop) → ℕ → ℕ
+'P48.z' depends on axioms: [propext, Classical.choice, Quot.sound]
+P48.pickIndices : ℕ → (ℕ → ℕ → Prop) → Finset ℕ
+'P48.pickIndices' depends on axioms: [propext, Classical.choice, Quot.sound]
+P48.picks : ℕ → (ℕ → ℕ → Prop) → Finset ℕ
+'P48.picks' depends on axioms: [propext, Classical.choice, Quot.sound]
+P48.stepRight_spec : ∀ (n : ℕ) (I : ℕ → ℕ → Prop) (i : ℕ),
+  P48.stepRight n I i = n ∨ ∃ l, I l (P48.stepRight n I i) ∧ i < l
+'P48.stepRight_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.stepRight_le : ∀ {n : ℕ} {I : ℕ → ℕ → Prop} {i r : ℕ}, (r = n ∨ ∃ l, I l r ∧ i < l) → P48.stepRight n I i ≤ r
+'P48.stepRight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P48.z_zero : ∀ (n : ℕ) (I : ℕ → ℕ → Prop), P48.z n I 0 = 0
+'P48.z_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P48.z_succ : ∀ (n : ℕ) (I : ℕ → ℕ → Prop) (k : ℕ), P48.z n I (k + 1) = P48.stepRight n I (P48.z n I k)
+'P48.z_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+P48.z_le : ∀ (n : ℕ) (I : ℕ → ℕ → Prop) (k : ℕ), P48.z n I k ≤ n
+'P48.z_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.zero_mem_picks : ∀ {n : ℕ} (I : ℕ → ℕ → Prop), 0 < n → 0 ∈ P48.picks n I
+'P48.zero_mem_picks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.lt_of_mem_picks : ∀ {n : ℕ} {I : ℕ → ℕ → Prop} {x : ℕ}, x ∈ P48.picks n I → x < n
+'P48.lt_of_mem_picks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.lt_stepRight : ∀ {n : ℕ} {I : ℕ → ℕ → Prop},
+  (∀ (l r : ℕ), I l r → 0 < l ∧ l ≤ r ∧ r < n) → ∀ {i : ℕ}, i < n → i < P48.stepRight n I i
+'P48.lt_stepRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.stepRight_end : ∀ {n : ℕ} {I : ℕ → ℕ → Prop},
+  (∀ (l r : ℕ), I l r → 0 < l ∧ l ≤ r ∧ r < n) → P48.stepRight n I n = n
+'P48.stepRight_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.z_strict_step : ∀ {n : ℕ} {I : ℕ → ℕ → Prop},
+  (∀ (l r : ℕ), I l r → 0 < l ∧ l ≤ r ∧ r < n) → ∀ {k : ℕ}, P48.z n I k < n → P48.z n I k < P48.z n I (k + 1)
+'P48.z_strict_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.z_mono : ∀ {n : ℕ} {I : ℕ → ℕ → Prop}, (∀ (l r : ℕ), I l r → 0 < l ∧ l ≤ r ∧ r < n) → Monotone (P48.z n I)
+'P48.z_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.z_ge_index : ∀ {n : ℕ} {I : ℕ → ℕ → Prop},
+  (∀ (l r : ℕ), I l r → 0 < l ∧ l ≤ r ∧ r < n) → ∀ {k : ℕ}, k ≤ n → k ≤ P48.z n I k
+'P48.z_ge_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.z_end : ∀ {n : ℕ} {I : ℕ → ℕ → Prop}, (∀ (l r : ℕ), I l r → 0 < l ∧ l ≤ r ∧ r < n) → P48.z n I n = n
+'P48.z_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.picks_hit : ∀ {n : ℕ} {I : ℕ → ℕ → Prop},
+  (∀ (l r : ℕ), I l r → 0 < l ∧ l ≤ r ∧ r < n) → ∀ (l r : ℕ), I l r → ∃ x ∈ P48.picks n I, l ≤ x ∧ x ≤ r
+'P48.picks_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.z_injOn : ∀ {n : ℕ} {I : ℕ → ℕ → Prop},
+  (∀ (l r : ℕ), I l r → 0 < l ∧ l ≤ r ∧ r < n) → Set.InjOn (P48.z n I) ↑(P48.pickIndices n I)
+'P48.z_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.card_picks : ∀ {n : ℕ} {I : ℕ → ℕ → Prop},
+  (∀ (l r : ℕ), I l r → 0 < l ∧ l ≤ r ∧ r < n) →
+    (P48.picks n I).card = ∑ k ∈ Finset.range n, if P48.z n I k < n then 1 else 0
+'P48.card_picks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.step_certificate : ∀ {n : ℕ} {I : ℕ → ℕ → Prop},
+  (∀ (l r : ℕ), I l r → 0 < l ∧ l ≤ r ∧ r < n) →
+    ∀ {k : ℕ}, P48.z n I (k + 1) < n → ∃ l, I l (P48.z n I (k + 1)) ∧ ∀ j ≤ k, P48.z n I j < l
+'P48.step_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.picks_witness : ∀ {n : ℕ} {I : ℕ → ℕ → Prop},
+  (∀ (l r : ℕ), I l r → 0 < l ∧ l ≤ r ∧ r < n) →
+    ∀ (S : Finset ℕ),
+      0 ∈ S →
+        (∀ (l r : ℕ), I l r → ∃ x ∈ S, l ≤ x ∧ x ≤ r) →
+          ∀ (k : ℕ), P48.z n I k < n → ∃ x, ↑x ≤ P48.z n I k ∧ ∀ j < k, P48.z n I j < ↑x
+'P48.picks_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.picks_min : ∀ {n : ℕ} {I : ℕ → ℕ → Prop},
+  (∀ (l r : ℕ), I l r → 0 < l ∧ l ≤ r ∧ r < n) →
+    ∀ (S : Finset ℕ), 0 ∈ S → (∀ (l r : ℕ), I l r → ∃ x ∈ S, l ≤ x ∧ x ≤ r) → (P48.picks n I).card ≤ S.card
+'P48.picks_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.one_side : ∀ {n : ℕ} {E : Fin n → Fin n → Prop} {u v : Fin n},
+  P48.Cycle E →
+    u ≠ v →
+      ∀ (d : Bool) (s : Fin n), P48.dir d u s ≤ P48.dir d u v → (P48.Wins E s u v ↔ P48.dir d u s ≤ P48.radius E d u v)
+'P48.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.two_sides : ∀ {n : ℕ} {E : Fin n → Fin n → Prop} {u v : Fin n},
+  P48.Cycle E →
+    u ≠ v →
+      ∀ (s : Fin n),
+        P48.Wins E s u v ↔ P48.off s u ≤ P48.radius E Bool.false u v ∨ P48.off u s ≤ P48.radius E Bool.true u v
+'P48.two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.start : {n : ℕ} → (Fin n → Fin n → Prop) → Fin n → Fin n → Fin n
+'P48.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.width : {n : ℕ} → (Fin n → Fin n → Prop) → Fin n → Fin n → ℕ
+'P48.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.leftEnd : {n : ℕ} → (Fin n → Fin n → Prop) → Fin n → Fin n → Fin n → ℕ
+'P48.leftEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.rightEnd : {n : ℕ} → (Fin n → Fin n → Prop) → Fin n → Fin n → Fin n → ℕ
+'P48.rightEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.width_bound : ∀ {n : ℕ} (E : Fin n → Fin n → Prop) (u v : Fin n), u ≠ v → P48.width E u v + 2 ≤ n
+'P48.width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.start_eq : ∀ {n : ℕ} (E : Fin n → Fin n → Prop) (u v : Fin n),
+  u ≠ v → P48.off (P48.start E u v) u = P48.radius E Bool.false u v
+'P48.start_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.interval : ∀ {n : ℕ} {E : Fin n → Fin n → Prop} {u v : Fin n},
+  P48.Cycle E → u ≠ v → ∀ (s : Fin n), P48.Wins E s u v ↔ P48.off (P48.start E u v) s ≤ P48.width E u v
+'P48.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.crosses : ∀ {n : ℕ} {E : Fin n → Fin n → Prop} {u v : Fin n},
+  P48.Cycle E → u ≠ v → ∀ (p : Fin n), P48.Wins E p u v ↔ P48.leftEnd E u v p = 0 ∨ n ≤ P48.rightEnd E u v p
+'P48.crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.straight : ∀ {n : ℕ} {E : Fin n → Fin n → Prop} {u v : Fin n},
+  P48.Cycle E →
+    u ≠ v →
+      ∀ (p s : Fin n),
+        P48.rightEnd E u v p < n →
+          (P48.Wins E s u v ↔ P48.leftEnd E u v p ≤ P48.off p s ∧ P48.off p s ≤ P48.rightEnd E u v p)
+'P48.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.back : {n : ℕ} → (Fin n → Fin n → Prop) → Bool → Fin n → ℕ → Prop
+'P48.back' does not depend on any axioms
+@P48.run : {n : ℕ} → (Fin n → Fin n → Prop) → Bool → Fin n → ℕ
+'P48.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.radius : {n : ℕ} → (Fin n → Fin n → Prop) → Bool → Fin n → Fin n → ℕ
+'P48.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.back_iff : ∀ {n : ℕ} (E : Fin n → Fin n → Prop) (d : Bool) (u : Fin n) {t : ℕ},
+  t < n → (P48.back E d u t ↔ t ≤ P48.run E d u)
+'P48.back_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.ray_reverse : ∀ {n : ℕ} (d : Bool) (u v : Fin n) {i : ℕ},
+  i ≤ P48.dir d u v → P48.ray (!d) v (P48.dir d u v - i) = P48.ray d u i
+'P48.ray_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.forward_iff : ∀ {n : ℕ} (E : Fin n → Fin n → Prop) (d : Bool) (u v : Fin n) {t : ℕ},
+  t ≤ P48.dir d u v →
+    ((∀ (i : ℕ), t ≤ i → i < P48.dir d u v → E (P48.ray d u i) (P48.ray d u (i + 1))) ↔
+      P48.dir d u v - t ≤ P48.run E (!d) v)
+'P48.forward_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.ray_adj : ∀ {n : ℕ} (E : Fin n → Fin n → Prop) (d : Bool) (u v : Fin n),
+  P48.Cycle E →
+    ∀ (i : ℕ) (y : Fin n),
+      0 < i → i < P48.dir d u v → E (P48.ray d u i) y → y = P48.ray d u (i - 1) ∨ y = P48.ray d u (i + 1)
+'P48.ray_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.dir_pos : ∀ {n : ℕ} (d : Bool) (u v : Fin n), u ≠ v → 0 < P48.dir d u v
+'P48.dir_pos' depends on axioms: [propext, Quot.sound]
+@P48.radius_lt : ∀ {n : ℕ} (E : Fin n → Fin n → Prop) (d : Bool) (u v : Fin n),
+  u ≠ v → P48.radius E d u v < P48.dir d u v
+'P48.radius_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.cutoff : ∀ {n : ℕ} (E : Fin n → Fin n → Prop) (d : Bool) (u v : Fin n),
+  u ≠ v →
+    ∀ {t : ℕ},
+      t ≤ P48.dir d u v →
+        (P48.back E d u t ∧
+            ((¬∀ (i : ℕ), t ≤ i → i < P48.dir d u v → E (P48.ray d u i) (P48.ray d u (i + 1))) ∨
+              2 * t < P48.dir d u v) ↔
+          t ≤ P48.radius E d u v)
+'P48.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.distance : {V : Type} → (V → V → Prop) → V → V → WithTop ℕ
+'P48.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.setDistance : {V : Type} → (V → V → Prop) → V → (X : Finset V) → X.Nonempty → WithTop ℕ
+'P48.setDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.Solid : {V : Type} → (V → V → Prop) → Finset V → Prop
+'P48.Solid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.distance_le_walk : ∀ {V : Type} {E : V → V → Prop} {s u : V} {k : ℕ}, P48.Walk E s u k → P48.distance E s u ≤ ↑k
+'P48.distance_le_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.wins_iff_distance_lt : ∀ {V : Type} (E : V → V → Prop) (s u v : V),
+  P48.Wins E s u v ↔ P48.distance E s u < P48.distance E s v
+'P48.wins_iff_distance_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.solid_iff_hits : ∀ {V : Type} (E : V → V → Prop) (S : Finset V), P48.Solid E S ↔ P48.Hits E S
+'P48.solid_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.GoodCut : {n : ℕ} → (Fin n → Fin n → Prop) → Fin n → Prop
+'P48.GoodCut' does not depend on any axioms
+@P48.cut_exists : ∀ {n : ℕ}, 3 ≤ n → ∀ (E : Fin n → Fin n → Prop), ∃ p, P48.GoodCut E p
+'P48.cut_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.prefix_to_predecessor : ∀ {V : Type} {E : V → V → Prop} {x p q : V} {k : ℕ},
+  P48.Walk E x p k → (∀ (z : V), E z p → z = q) → x = p ∨ ∃ j, P48.Walk E x q j ∧ j < k
+'P48.prefix_to_predecessor' does not depend on any axioms
+@P48.only_predecessor : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ {E : Fin n → Fin n → Prop},
+      P48.Cycle E → ∀ {p y : Fin n}, E p y → ¬E y p → ∃ q, p ≠ q ∧ ∀ (z : Fin n), E z p → z = q
+'P48.only_predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.tail_mem_of_hits : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ {E : Fin n → Fin n → Prop},
+      P48.Cycle E → ∀ {p y : Fin n}, E p y → ¬E y p → ∀ {S : Finset (Fin n)}, P48.Hits E S → p ∈ S
+'P48.tail_mem_of_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.rotation : {n : ℕ} → Fin n → Fin n → Fin n → Fin n
+'P48.rotation' does not depend on any axioms
+@P48.rotation_cancel : ∀ {n : ℕ} (a b x : Fin n), P48.rotation b a (P48.rotation a b x) = x
+'P48.rotation_cancel' depends on axioms: [propext, Quot.sound]
+@P48.rotation_off : ∀ {n : ℕ} (a b x y : Fin n), P48.off (P48.rotation a b x) (P48.rotation a b y) = P48.off x y
+'P48.rotation_off' depends on axioms: [propext, Quot.sound]
+@P48.rotate_walk : ∀ {n : ℕ} {E : Fin n → Fin n → Prop},
+  P48.Cycle E →
+    (∀ (x y : Fin n), E x y → E y x) →
+      ∀ (a b : Fin n) {x y : Fin n} {k : ℕ}, P48.Walk E x y k → P48.Walk E (P48.rotation a b x) (P48.rotation a b y) k
+'P48.rotate_walk' depends on axioms: [propext, Quot.sound]
+@P48.rotate_hits : ∀ {n : ℕ} {E : Fin n → Fin n → Prop},
+  P48.Cycle E →
+    (∀ (x y : Fin n), E x y → E y x) →
+      ∀ (a b : Fin n) {S : Finset (Fin n)}, P48.Hits E S → P48.Hits E (Finset.image (P48.rotation a b) S)
+'P48.rotate_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.to_cut : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ {E : Fin n → Fin n → Prop},
+      P48.Cycle E →
+        ∀ {p : Fin n},
+          P48.GoodCut E p → ∀ (S : Finset (Fin n)), P48.Hits E S → ∃ T, P48.Hits E T ∧ p ∈ T ∧ T.card ≤ S.card
+'P48.to_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P48.Walk.nil : ∀ {V : Type} {E : V → V → Prop} (x : V), P48.Walk E x x 0
+'P48.Walk.nil' does not depend on any axioms
+@P48.Walk.step : ∀ {V : Type} {E : V → V → Prop} {x y z : V} {k : ℕ}, E x y → P48.Walk E y z k → P48.Walk E x z (k + 1)
+'P48.Walk.step' does not depend on any axioms

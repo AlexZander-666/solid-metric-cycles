@@ -1,0 +1,90 @@
+{
+  "schema": "spark-local-lean-v1",
+  "source_commit": "fa5368c051a26cda01799a881b6477f2759cf2ec",
+  "source_repo": "AlexZander-666/solid-metric-cycles",
+  "host": "spark-8f40",
+  "arch": "aarch64",
+  "clean_build": true,
+  "exit_code": 0,
+  "started_utc": "2026-12-27T10:11:23Z",
+  "ended_utc": "2026-12-27T10:11:56Z",
+  "command": "bash check.sh <directory-of-locked-dependency-checkouts>",
+  "threads": 1,
+  "compiler": "leanprover/lean4:v4.33.1",
+  "cache": "Prebuilt external dependencies only. All local modules rebuilt in an independent clone.",
+  "build_log_sha256": "e2869c96d72f48331bdf37bf4cb14287ede8842c58378a57c65b3abedb3204d8",
+  "kernel_log": "validation/kernel.log",
+  "kernel_log_sha256": "ae598bac8701ed83916b826dd603cea11ab52b43f8bfee51b9f491c7918feb85",
+  "dependency_commits": {
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "project_source_sha256": {
+    "CITATION.cff": "d152f06e509e10f1342531d88b2a17d6b04763e51ffa47cb5024567abfead345",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "README.md": "4357d972ee139f9168af9be03748f673bb144bdea913d1229980dbbc78f17b50",
+    "STATEMENT.md": "1e6c38de8b8875475c1033599b42225c5b154dcea0130412aa40ba655bab376f",
+    "code/basis.py": "68143b152f912a509c9d3fb8cc04949435a2f0e4adb4bd607651683d7b4445dc",
+    "code/examples.py": "10643746badc9ce9cf87172aaed614e3c618ba8320fddcfbe457f41a0038d4c3",
+    "lean/Arc.lean": "f33fd47190dc83ff35340c58ce36d3be104507425366067500ee3a9dc162c007",
+    "lean/Assembly.lean": "b9d6a3cc864a14489a2efb1d1b67e6ca108fc178f0e95dc59bfa248efc9c2c94",
+    "lean/Audit48.lean": "170fc3c1748f33ccd96eacdf93b39d5e2f7d6818a6865b69f152ab8cd92d0339",
+    "lean/Contract.lean": "22cded9142639a023e01e02be94b244fe2e5d44351a17ed94da8dacacd1b0f51",
+    "lean/Coords.lean": "7ddcbab4484a54a6694abf382ed049e8036998838697ce498badcb5d4fd19eac",
+    "lean/Core48.lean": "0f2c5f81906f47cae11a533b296b806b86156e4ad208b1ee5241fba057c863fb",
+    "lean/CycleFormula.lean": "3a22afd11e5fecc2b314d4eaa729a0acfa064d0c1502e02d7d81bf40dffe7149",
+    "lean/Greedy.lean": "5de121789b3553790f9dc308acdda26f90be5ab0e309daf6854a2eda0e9f5379",
+    "lean/Intervals.lean": "b30b703f3a943250af1719a3ef39703d50b77fdc5c676f426f790ce8b2afafc4",
+    "lean/Radii.lean": "656b77ed79f1db1d097cbf1b7573d8f8abba17365dddaae273564d729b659997",
+    "lean/Solid.lean": "9d299ca0a358eb199813fb091df211bbf8c02e684f79a4d8ff7e5577b2784f83",
+    "lean/audit.py": "b8a5ab28e41171e544797a5b787359b274b1a9512d6be47b83fbbf44314eacf4",
+    "lean/check.sh": "569b3cfd4346a816c217df0e2243e579360936da32a14d7b66fb0fc5cc5b323f",
+    "lean/expected.sha256": "ae1a4c4b993843ab13598228981d4d7b66c3a58042b9cfd3e20c5f85c3dfd659",
+    "lean/lake-manifest.json": "bb51685adca505a4bb18219122270587b006181d194abba405e9d9e5f36280b0",
+    "lean/lakefile.toml": "11b5f86fbf0150530e96fd34dff245d9c61526e69e4dbc725cd3e3c06212d33f",
+    "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "paper/mixed-cycles.pdf": "97dbf141205981c12970e163a5b740edc7c2c633daae6377ae16ec7232e043db",
+    "paper/mixed-cycles.tex": "15809357989fe3b48b552eb286eae905335c96ad4d6e5592867ea27a025e1364"
+  },
+  "local_replay_modules": [
+    "Arc",
+    "Assembly",
+    "Audit48",
+    "Contract",
+    "Coords",
+    "Core48",
+    "CycleFormula",
+    "Greedy",
+    "Intervals",
+    "Radii",
+    "Solid"
+  ],
+  "project_module_count": 11,
+  "claims": [
+    {
+      "claim_id": "mixed-cycles",
+      "natural_statement": "# The problem\n\nFor every integer n at least three, let D be any loopless digraph whose underlying simple graph is an n-cycle. Each edge carries one or both possible arcs. Distances are minimum directed walk lengths from a source, with zero for the empty walk and infinity for unreachable targets. A fixed set S is solid-resolving if for every vertex v and every nonempty subset X other than {v}, some s in S has d(s,v) different from the minimum of d(s,x) over x in X. Find an explicit minimum size and a set attaining it.\n\nThe question is in [Hakanen and Pavan, version 1, Section 7](https://arxiv.org/pdf/2610.35041v1#page=22). The paper in this distribution gives the answer in Theorem 2. It applies to every cyclic labelling. For any tail of a one-way edge, or any vertex when all edges are bidirectional, (5) gives a feasible set, its cardinality, and a lower bound on every feasible set. The Lean statement is P48.Claim and the proof is P48.solution_correct.\n",
+      "statement_hash": "1e6c38de8b8875475c1033599b42225c5b154dcea0130412aa40ba655bab376f",
+      "lean_file": "lean/Contract.lean",
+      "proof_declaration": "P48.solution_correct",
+      "canonical_declaration": "P48.Claim",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "external_computational_certificate": {
+    "status": "PASS",
+    "depends_on_external_certificate": false,
+    "reason": "The universal argument uses directed walks, integer inequalities and finite set cardinalities. The Python checks are illustrative only."
+  }
+}
