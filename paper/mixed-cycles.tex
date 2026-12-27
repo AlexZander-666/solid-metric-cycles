@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,68,89}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Bowen Zuo and Xiaojuan Luo},pdftitle={The solid-metric dimension of digraphs on a cycle}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ind}{\mathbf{1}}
+\newcommand{\dist}{d}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\linespread{1.08}\raggedbottom
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries The solid-metric dimension of digraphs on a cycle\par}
+\vspace{12pt}
+{\large Bowen Zuo \quad and \quad Xiaojuan Luo\textsuperscript{*}}\\[4pt]
+East China University of Science and Technology\\[2pt]
+{\small \texttt{blackwhitez246@gmail.com} \quad
+\textsuperscript{*}\texttt{luoxj@ecust.edu.cn} (corresponding author)}
+\end{center}
+\begin{abstract}
+A digraph on a cycle may have one or both arcs along each edge. We give
+an explicit formula for its solid-metric dimension and construct a minimum
+solid-resolving set. For every ordered pair of distinct vertices, the sources strictly
+closer to the first vertex form a circular interval. Two reachability cutoffs
+and a midpoint determine its endpoints, even when distances are infinite.
+The tail of any one-way edge belongs to every solution. Cutting there reduces
+the problem to hitting intervals on a line. The resulting algorithm uses
+$O(n^2)$ integer operations and $O(n)$ words of storage.
+\end{abstract}
+
+\section{The question and the reduction}
+Let $D$ be a loopless digraph whose underlying simple graph is $C_n$,
+$n\ge3$. Choose a cyclic labelling by $V=\Z/n\Z$. Each pair $i,i+1$
+carries the forward arc, the backward arc, or both. No other arcs are present.
+Write $[a]_n$ for the least nonnegative residue of $a$.
+The distance $d(s,v)$ is the minimum number of arcs in a directed walk
+from $s$ to $v$, with value $\infty$ if no walk exists. We allow walks of
+length zero. Removing a repeated-vertex segment shortens a walk, so the
+same minimum is obtained with paths.
+
+Following Hakanen and Pavan~\cite[Definition 1.1]{hp}, call $S\subseteq V$
+\emph{solid-resolving} if for every $v\in V$ and every nonempty
+$X\subseteq V$ with $X\ne\{v\}$, some $s\in S$ satisfies
+\[
+ d(s,v)\ne d(s,X):=\min_{x\in X} d(s,x).
+\]
+In particular $v$ may belong to $X$. The least size of $S$ is $\beta_S(D)$.
+Theorem 3.7 of~\cite{hp} treats orientations, and Theorem 3.7
+of~\cite{hjl} treats the undirected case, equivalent to having both arcs
+on every edge. Section 7 of~\cite{hp} asks for a formula on the full class.
+Our contribution is a single construction covering arbitrary mixtures.
+
+For $u\ne v$ put $W(u,v)=\{s:d(s,u)<d(s,v)\}$. By~\cite[Theorem 2.1]{hp},
+a set is solid-resolving exactly when it meets every $W(u,v)$.
+Indeed, testing $v$ against $\{u,v\}$ forces the strict inequality.
+Conversely, choose any $u\in X\setminus\{v\}$. A witness for $(u,v)$
+satisfies $d(s,X)\le d(s,u)<d(s,v)$. Both arguments use the same fixed $S$.
+Two infinite distances are equal.
+
+This reduction explains why it matters that both orders are tested.
+For instance, take the arcs $0\to1$, $1\to2$, $0\to2$. Distances
+from $0,1$ give distinct vectors $(0,\infty),(1,0),(1,1)$.
+Yet neither source strictly prefers $2$ to $1$. Thus these sources
+cannot distinguish $1$ from $\{1,2\}$.
+\newpage
+\section{The two endpoints}
+For $\sigma\in\{+1,-1\}$ let $R_\sigma(u)$ be the largest $t$ in
+$\{0,\ldots,n-1\}$ such that all arcs
+\[
+ (u+\sigma j)\longrightarrow (u+\sigma(j-1)),\qquad 1\le j\le t,
+\]
+are present. The empty condition at $t=0$ always holds.
+For fixed $u\ne v$, work in one direction at a time and set
+\begin{equation}\label{eq:radius}
+\begin{aligned}
+ L&=[\sigma(v-u)]_n,& a&=\min\{L,R_\sigma(u)\},&
+ b&=\max\{0,L-R_{-\sigma}(v)\}.
+\end{aligned}
+\end{equation}
+\[
+ h_\sigma=h_\sigma(u,v)=
+ \min\left\{a,\max\left\{b-1,\left\lfloor\frac{L-1}{2}\right\rfloor\right\}\right\}.
+\]
+We use $b-1=-1$ when $b=0$. Since the other argument of the maximum
+is nonnegative, truncating $b-1$ at zero gives the same result.
+
+\begin{lemma}\label{lem:arc}
+The entire strict witness set is the circular interval
+\begin{equation}\label{eq:interval}
+ W(u,v)=\{[u+j]_n:j\in\Z,\ -h_-\le j\le h_+\}.
+\end{equation}
+Its width $h_-+h_+$ is at most $n-2$.
+\end{lemma}
+\begin{proof}
+Write $x_t=u+\sigma t$, $0\le t\le L$. Along this segment the
+direct route from $x_t$ to $u$ exists precisely for $t\le a$ and has length
+$t$. The direct route to $v$ exists precisely for $t\ge b$ and has length
+$L-t$. Its arcs are counted backwards from $v$, explaining the sign
+$-\sigma$.
+
+Suppose $0<t<L$. A shortest path to $u$ witnessing strict preference for
+$u$ cannot first visit $v$, since its prefix to $v$ would be shorter.
+Until the first visit to either endpoint a simple path follows the segment
+in just one direction. Thus the direct route to $u$ is necessary, and any
+direct route to $v$ must be longer. Conversely, given the direct route
+to $u$, any simple path to $v$ going through $u$ has length at least $t+1$.
+If the direct route to $v$ is missing or longer than $t$, strict preference
+follows, including when $v$ is unreachable. We have proved
+\[
+ x_t\in W(u,v)\quad\Longleftrightarrow\quad
+ t\le a\ \text{ and }\ (t<b\ \text{ or }\ 2t<L).
+\]
+This also holds at $t=0,L$, with only the first endpoint included.
+At an even midpoint both conditions matter. The point survives exactly
+when it can go directly to $u$ and cannot go directly to $v$.
+
+The integer solutions form the prefix $0\le t\le h_\sigma$.
+Each prefix has length in edges at most $L-1$, also for $L=1$.
+The two segment lengths sum to $n$ and the prefixes meet only at $u$.
+This proves both claims.
+\end{proof}
+\newpage
+\section{A formula and a minimum set}
+If some edge has only the arc $p\to y$, choose its tail $p$. Let $q$ be
+the other neighbour of $p$. Any walk from $s\ne p$ to $p$ ends with
+$q\to p$. Its prefix reaches $q$ sooner. If $p$ cannot be reached from
+$s$, then $s$ cannot strictly prefer $p$ either. Consequently
+$W(p,q)=\{p\}$. This is also a special case of the forced-vertex criterion
+in~\cite[Theorem 2.4 and Corollary 2.5]{hp}. If every edge has both arcs,
+choose any $p$. There is a nonempty optimum since $V$ meets every
+$W(u,v)$ and the empty set meets none. Rotation carries a point of that
+optimum to $p$. In either case some optimum contains the chosen $p$.
+
+For each ordered pair, use offsets measured forward from $p$. Define
+\begin{equation}\label{eq:cut}
+ \ell_{uv}=[u-h_- -p]_n,\qquad r_{uv}=\ell_{uv}+h_-+h_+.
+\end{equation}
+The right endpoint is left unreduced. By Lemma~\ref{lem:arc} the interval
+contains $p$ precisely if $\ell_{uv}=0$ or $r_{uv}\ge n$, including
+$r_{uv}=n$. The remaining intervals have $1\le\ell_{uv}\le r_{uv}<n$.
+For $0\le i\le n$ define
+\begin{equation}\label{eq:jump}
+ f(i)=\min\bigl(\{n\}\cup\{r_{uv}: u\ne v,\ i<\ell_{uv}\le r_{uv}<n\}\bigr),
+ \qquad z_k=f^{\circ k}(0).
+\end{equation}
+Here $z_0=0$. The value $n$ signals termination and $f(n)=n$.
+
+\begin{theorem}\label{thm:main}
+With $p$ chosen as above, a minimum solid-resolving set and its size are
+\begin{equation}\label{eq:main}
+ S_* = \{[p+z_k]_n:0\le k<n,\ z_k<n\},
+ \qquad \beta_S(D)=\sum_{k=0}^{n-1}\Ind_{\{z_k<n\}}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For now fix any $p$ and require the answer to contain $p$.
+After selecting $z_0=0$ the unmet intervals are exactly those retained
+above. Inductively, after selecting $z_i<n$, they are the retained intervals
+with left endpoint greater than $z_i$. If there are none, the next value
+is $n$. Otherwise $z_{i+1}$ is their least right endpoint. Every unmet
+interval ends at or beyond this point, so the new point meets exactly
+those starting at or before it. This proves the induction.
+
+The selected offsets increase strictly until the sentinel. At most $n-1$
+points are added, with none added if the initial family is empty.
+Distinct selected offsets give distinct vertices. For each added point
+choose an interval attaining that minimum right endpoint. The next
+such interval starts strictly after the preceding one ends. These
+intervals are disjoint and none contains $p$. Every feasible set containing
+$p$ must therefore have at least the displayed size. The constructed set
+attains it, and the choice of $p$ removes the constraint.
+\end{proof}
+
+\paragraph{Boundary checks.}
+When all edges have both arcs, $h_\sigma=\lfloor(L-1)/2\rfloor$.
+The shortest intervals have $m=\lfloor(n-1)/2\rfloor$ vertices by
+adding the two radii and one (take $L=2$ for even $n$). Their rotations
+give all blocks of $m$ consecutive vertices. Meeting every block is
+equivalent to having a nonempty set with cyclic gaps at most $m$.
+The gaps sum to $n$, and taking the multiples of $m$ below $n$ attains
+$\lceil n/m\rceil$, which is four for $n=4$ and three otherwise.
+On a consistently directed cycle every vertex is a one-way tail.
+\newpage
+\section{Evaluation and an example}
+The formula involves at most $n-1$ compositions for each term and no
+optimization over subsets. Equivalently, put
+$M_{ij}=\Ind_{\{f(i)=j\}}$ for $0\le i,j<n$. The matrix is strictly
+upper triangular. The row $e_0^{\mathsf T}M^k$ is the unit row at $z_k$
+until termination and is zero thereafter. Hence
+$e_0^{\mathsf T}\sum_{k=0}^{n-1}M^k$ is the indicator row of the chosen
+offsets, and its row sum is the dimension.
+
+One need not form the matrix. Scan at most $n-1$ edges per vertex and
+direction for the $R$ values. Initialize buckets $B_1,\ldots,B_{n-1}$
+to $n$. For each ordered pair retain the smaller of $B_{\ell_{uv}}$ and
+$r_{uv}$ in that bucket whenever $1\le\ell_{uv}\le r_{uv}<n$.
+Retain also a pair attaining the minimum. Then $f(n-1)=n$ and
+$f(i)=\min\{B_{i+1},f(i+1)\}$ for $i=n-2,\ldots,0$, by splitting the
+minimum in~\eqref{eq:jump} at $i+1$. This takes $O(n^2)$ operations on
+$O(\log n)$-bit integers and $O(n)$ words, including the output.
+
+\paragraph{A mixed six-cycle.}
+Encode the arcs on $i,i+1$ by $+$ for forward only, $-$ for backward
+only and $*$ for both. For \texttt{*+-***} take $p=1$.
+For $(u,v)=(2,0)$ the two tuples $(L,a,b,h_\sigma)$ are $(4,4,1,1)$
+and $(2,2,1,0)$. After removing duplicates the remaining intervals are
+\[
+[1,2],\ [1,3],\ [2,2],\ [2,3],\ [2,4],\ [2,5],\ [3,4],\ [3,5],\ [4,5].
+\]
+The iterates $0,2,4,6$ give $S_*=\{1,3,5\}$. The disjoint sets
+$W(1,0)=\{1\}$, $W(2,0)=\{2,3\}$ and $W(4,2)=\{4,5\}$ certify
+the lower bound. Requiring vertex $0$ would cost a fourth point.
+
+\paragraph{Verification.}
+The accompanying Lean 4 proof (\texttt{P48.original\_problem}) proves
+Theorem~\ref{thm:main} from directed walks and the original set condition,
+including relabelling. The matrix expression, operation count and Python
+implementation are separate from this theorem.
+
+\paragraph{Contributions.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated the
+research. Xiaojuan Luo supervised the research direction. AI assisted
+with coding and related work.
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{hp} A. Hakanen and Pavan P D.
+Solid-Resolving Sets on Directed Graphs.
+\href{https://arxiv.org/abs/2610.35041v1}{arXiv:2610.35041v1}, 26 October 2026.
+\bibitem{hjl} A. Hakanen, V. Junnila and T. Laihonen.
+The solid-metric dimension. \emph{Theoretical Computer Science}
+\textbf{806} (2020), 156--170.
+\end{thebibliography}
+\endgroup
+\end{document}
